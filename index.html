@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khushi's Image Gallery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Filter Buttons */
+    .filter-buttons {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .filter-buttons button {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #333;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .filter-buttons button:hover {
+      background: #f06292;
+    }
+
+    /*Masonry Grid */
+    .gallery {
+      column-count: 4;   /* Number of columns */
+      column-gap: 15px;
+      padding: 15px;
+    }
+
+    .gallery-item {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 15px;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    /* Hover zoom effect */
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Download button */
+    .download-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 6px 10px;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-item:hover .download-btn {
+      opacity: 1;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 1200px) {
+      .gallery {
+        column-count: 3;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .gallery {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery {
+        column-count: 1;
+      }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+
+    .close, .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      padding: 10px;
+    }
+
+    .close {
+      top: 20px;
+      right: 30px;
+      transform: none;
+      font-size: 30px;
+    }
+
+    .prev {
+      left: 30px;
+    }
+
+    .next {
+      right: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1> 🦋Khushi's Image Gallery✨</h1>
+
+  <!-- Filter Buttons -->
+  <div class="filter-buttons">
+    <button onclick="filterSelection('all')">All</button>
+    <button onclick="filterSelection('animal')">Animals</button>
+    <button onclick="filterSelection('nature')">Nature</button>
+  </div>
+
+  <!-- Gallery -->
+  <div class="gallery">
+    <!-- Animal -->
+    <div class="gallery-item animal">
+      <img src="bird.jpg" alt="Animal">
+      <a href="bird.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item animal">
+      <img src="black beauty.jpg" alt="Animal">
+      <a href="black beauty.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item animal">
+      <img src="brown cutiee.jpg" alt="Animal">
+      <a href="brown cutiee.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item animal">
+      <img src="catu.jpg" alt="Animal">
+      <a href="catu.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item animal">
+      <img src="cutu.jpg" alt="Animal">
+      <a href="cutu.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item animal">
+      <img src="dear.jpg" alt="Animal">
+      <a href="dear.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item animal">
+      <img src="dog.jpg" alt="Animal">
+      <a href="dog.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item animal">
+      <img src="duck.jpg" alt="Animal">
+      <a href="duck.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item animal">
+      <img src="group photo.jpg" alt="Animal">
+      <a href="group photo.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item animal">
+      <img src="hihihi.jpg" alt="Animal">
+      <a href="hihihi.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item animal">
+      <img src="pandu.jpg" alt="Animal">
+      <a href="pandu.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item animal">
+      <img src="parrot.jpg" alt="Animal">
+      <a href="parrot.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item animal">
+      <img src="pookie cqat.jpg" alt="Animal">
+      <a href="pookie cqat.jpg" download class="download-btn">⬇</a>
+    </div>
+
+    <!-- Nature -->
+    <div class="gallery-item nature">
+      <img src="nature1.jpg" alt="Nature">
+      <a href="nature1.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item nature">
+      <img src="nature2.jpg" alt="Nature">
+      <a href="nature2.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item nature">
+      <img src="nature3.jpg" alt="Nature">
+      <a href="nature3.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item nature">
+      <img src="nature4.jpg" alt="Nature">
+      <a href="nature4.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item nature">
+      <img src="nature5.jpg" alt="Nature">
+      <a href="nature5.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item nature">
+      <img src="nature6.jpg" alt="Nature">
+      <a href="nature6.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item nature">
+      <img src="nature7.jpg" alt="Nature">
+      <a href="nature7.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item nature">
+      <img src="nature8.jpg" alt="Nature">
+      <a href="nature8.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item nature">
+      <img src="nature9.jpg" alt="Nature">
+      <a href="nature9.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item nature">
+      <img src="nature10.jpg" alt="Nature">
+      <a href="nature10.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item nature">
+      <img src="nature11.jpg" alt="Nature">
+      <a href="nature11.jpg" download class="download-btn">⬇</a>
+    </div>
+    <div class="gallery-item nature">
+      <img src="nature12.jpg" alt="Nature">
+      <a href="nature12.jpg" download class="download-btn">⬇</a>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <span class="prev" onclick="changeSlide(-1)">&#10094;</span>
+    <img id="lightbox-img" src="">
+    <span class="next" onclick="changeSlide(1)">&#10095;</span>
+  </div>
+
+  <script>
+    // Filter Function
+    function filterSelection(category) {
+      let items = document.getElementsByClassName("gallery-item");
+      for (let i = 0; i < items.length; i++) {
+        if (category === "all" || items[i].classList.contains(category)) {
+          items[i].style.display = "inline-block";
+        } else {
+          items[i].style.display = "none";
+        }
+      }
+    }
+
+    // Lightbox
+    let currentIndex = 0;
+    const items = document.querySelectorAll(".gallery-item img");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    items.forEach((img, index) => {
+      img.addEventListener("click", () => {
+        lightbox.style.display = "flex";
+        lightboxImg.src = img.src;
+        currentIndex = index;
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.style.display = "none";
+    }
+
+    function changeSlide(direction) {
+      currentIndex += direction;
+      if (currentIndex < 0) currentIndex = items.length - 1;
+      if (currentIndex >= items.length) currentIndex = 0;
+      lightboxImg.src = items[currentIndex].src;
+    }
+  </script>
+
+</body>
+</html>
